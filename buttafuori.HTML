@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buttafuori - DigitalTiket</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0a0a0a;
+            color: white;
+        }
+
+        .header {
+            background: #0080ff;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .scanner-box {
+            background: #2a2a2a;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 48px;
+            flex-direction: column;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #ff0080;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 10px 0;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: none;
+        }
+
+        .success {
+            border-left: 5px solid #00cc66;
+        }
+
+        .error {
+            border-left: 5px solid #ff3333;
+        }
+
+        .user-info {
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>🛡️ Pannello Buttafuori</h2>
+    </div>
+
+    <div class="container">
+        <p>Scannerizza il QR code del cliente per verificare l'identità</p>
+
+        <div class="scanner-box" id="scanner">
+            📷<br>
+            <span style="font-size: 16px;">Scanner QR Code</span>
+        </div>
+
+        <button class="btn" onclick="startScanner()">AVVIA SCANNER</button>
+        <button class="btn" style="background: #00cc66;" onclick="verifyFace()">VERIFICA FACCIA</button>
+
+        <div id="result" class="result">
+            <!-- Risultato verifica -->
+        </div>
+
+        <div class="user-info" id="userInfo" style="display: none;">
+            <h4>Dati Cliente</h4>
+            <p><strong>Nome:</strong> <span id="userName">-</span></p>
+            <p><strong>Evento:</strong> <span id="userEvent">-</span></p>
+            <p><strong>Stato:</strong> <span id="userStatus">-</span></p>
+        </div>
+    </div>
+
+    <script>
+        function startScanner() {
+            const scanner = document.getElementById('scanner');
+            scanner.innerHTML = '🔍<br><span style="font-size: 16px;">Scannerizzando...</span>';
+            
+            // Simula scansione QR
+            setTimeout(function() {
+                scanner.innerHTML = '✅<br><span style="font-size: 16px;">QR Code Letto</span>';
+                
+                // Mostra dati cliente
+                document.getElementById('userInfo').style.display = 'block';
+                document.getElementById('userName').textContent = 'Mario Rossi';
+                document.getElementById('userEvent').textContent = 'Serata DJ - VIP Area';
+                document.getElementById('userStatus').textContent = 'Biglietto Valido';
+                
+                showResult('success', '✅ QR CODE VERIFICATO', 'Cliente autorizzato all\\'ingresso');
+            }, 2000);
+        }
+
+        function verifyFace() {
+            const scanner = document.getElementById('scanner');
+            scanner.innerHTML = '📸<br><span style="font-size: 16px;">Scattando foto...</span>';
+            
+            // Simula verifica facciale
+            setTimeout(function() {
+                scanner.innerHTML = '🤖<br><span style="font-size: 16px;">Analizzando...</span>';
+                
+                setTimeout(function() {
+                    showResult('success', '✅ IDENTITÀ CONFERMATA', 'Faccia corrisponde al documento registrato');
+                }, 1500);
+            }, 1000);
+        }
+
+        function showResult(type, title, message) {
+            const result = document.getElementById('result');
+            result.style.display = 'block';
+            result.className = 'result ' + type;
+            result.innerHTML = '<h3>' + title + '</h3><p>' + message + '</p>';
+        }
+
+        // Simula caricamento iniziale
+        setTimeout(function() {
+            startScanner();
+        }, 1000);
+    </script>
+</body>
+</html>

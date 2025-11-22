@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DigitalTiket - Ingressi Club</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0a0a0a;
+            color: white;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #ff0080, #8000ff);
+            padding: 15px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 15px 0;
+            border: 1px solid #333;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #ff0080;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 10px 0;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-blue {
+            background: #0080ff;
+        }
+
+        .btn-green {
+            background: #00cc66;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .scanner-box {
+            background: #2a2a2a;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 48px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">DigitalTiket</div>
+    </div>
+
+    <div class="container">
+        <h2>Benvenuto su DigitalTiket</h2>
+        <p>Sistema intelligente per la gestione ingressi nei locali</p>
+
+        <div class="card">
+            <h3> Sei un Cliente?</h3>
+            <p>Acquista biglietti e registrati con riconoscimento facciale</p>
+            <a href="cliente.html" class="btn">ACCEDI COME CLIENTE</a>
+        </div>
+
+        <div class="card">
+            <h3> Sei un Buttafuori?</h3>
+            <p>Scannerizza QR code e verifica le identità</p>
+            <a href="buttafuori.html" class="btn btn-blue">PANNELLO BUTTAFUORI</a>
+        </div>
+
+        <div class="card">
+            <h3> Gestisci un locale?</h3>
+            <p>Controlla ingressi e statistiche in tempo reale</p>
+            <a href="admin.html" class="btn btn-green">AREA GESTORI</a>
+        </div>
+
+        <div class="card">
+            <h3>🔒 Come funziona</h3>
+            
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <div>
+                    <strong>Registrazione Online</strong>
+                    <p>Creazione account con verifica documento</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📷</div>
+                <div>
+                    <strong>Riconoscimento Facciale</strong>
+                    <p>Confronto automatico con il documento</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🎫</div>
+                <div>
+                    <strong>QR Code Personale</strong>
+                    <p>Biglietto digitale unico per ogni evento</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">✅</div>
+                <div>
+                    <strong>Verifica all'Ingresso</strong>
+                    <p>Controllo identità in pochi secondi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
